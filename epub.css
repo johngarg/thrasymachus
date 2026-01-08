@@ -1,0 +1,46 @@
+/* Choose a label column wide enough for most names */
+:root { --label: 8em; }
+
+/* Dialogue list */
+.dialogue dl { margin: 1em 0; }
+
+/* Speaker */
+.dialogue dt{
+  float: left;
+  clear: left;
+  width: var(--label);
+  margin: 0;
+  font-weight: 600;
+
+  /* IMPORTANT for long names */
+  white-space: normal;          /* allow wrapping */
+  overflow-wrap: anywhere;      /* break if needed */
+  hyphens: auto;               /* if reader supports it */
+}
+
+/* Speech */
+.dialogue dd{
+  margin: 0 0 0 calc(var(--label) + 0.6em);
+  text-align: justify;
+}
+
+/* Clear floats */
+.dialogue dl::after { content: ""; display: block; clear: both; }
+
+.verse {
+  margin: 1em 0 0.8em 1.5em;   /* indent the whole poem block a bit */
+}
+
+.verse .line-block { margin: 0; }
+
+/* Each verse line as its own display line */
+.verse .line {
+  display: block;
+  text-align: left;            /* poetry usually not justified */
+}
+
+/* Optional: hanging indent for wrapped lines (nice on small screens) */
+.verse .line {
+  padding-left: 1.2em;
+  text-indent: -1.2em;
+}
